@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — CSE Student, Green University</title>
+<meta name="description" content="Portfolio of a CSE student at Green University — projects, skills, research interests, and CV.">
+<meta name="keywords" content="Your Name, CSE student, Green University, portfolio, computer science, Bangladesh">
+<meta name="author" content="Your Name">
+<link rel="canonical" href="https://yourusername.github.io/">
+
+<!-- Open Graph: how the link looks when shared on Facebook/WhatsApp/LinkedIn -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Name — CSE Student, Green University">
+<meta property="og:description" content="Portfolio of a CSE student at Green University — projects, skills, research interests, and CV.">
+<meta property="og:url" content="https://yourusername.github.io/">
+
+<!-- Google Analytics: replace G-XXXXXXXXXX with your own Measurement ID after creating an Analytics account -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --bg-elevated: #131B2E;
+    --bg-card: #101827;
+    --text: #E7E9EE;
+    --text-dim: #8B94A8;
+    --text-faint: #545E75;
+    --accent: #F2A93B;
+    --accent-soft: rgba(242,169,59,0.12);
+    --green: #3ECF8E;
+    --green-soft: rgba(62,207,142,0.12);
+    --border: #232E45;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Manrope', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent-soft); color:var(--accent); }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,17,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; font-weight:600;
+    color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); }
+  .navlinks{ display:flex; gap:28px; font-family:var(--mono); font-size:13px; color:var(--text-dim); }
+  .navlinks a:hover{ color:var(--accent); }
+  .navlinks a::before{ content:'/'; color:var(--text-faint); margin-right:2px; }
+
+  @media (max-width:640px){
+    .navlinks{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:100px 0 80px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    color:var(--green); text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .line{ width:32px; height:1px; background:var(--green); }
+
+  .terminal{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:#0E1626;
+    border-bottom:1px solid var(--border);
+  }
+  .term-dot{ width:10px; height:10px; border-radius:50%; }
+  .term-dot.r{ background:#E5544D; }
+  .term-dot.y{ background:#EBBB4C; }
+  .term-dot.g{ background:#3ECF8E; }
+  .term-title{ margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  .term-body{ padding:28px 24px 34px; font-family:var(--mono); font-size:15px; }
+  .term-line{ margin-bottom:10px; color:var(--text-dim); }
+  .prompt{ color:var(--green); }
+  .term-out{ color:var(--text); font-weight:600; }
+  .term-out.big{ font-size:26px; margin:4px 0 2px; }
+  .term-sub{ color:var(--text-dim); font-size:14px; }
+  .cursor{
+    display:inline-block; width:8px; height:18px; background:var(--accent);
+    margin-left:4px; vertical-align:middle;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-cta{ display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:6px;
+    border:1px solid var(--border); transition:all .15s ease;
+  }
+  .btn.primary{ background:var(--accent); color:#1a1206; border-color:var(--accent); font-weight:700; }
+  .btn.primary:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  .btn.ghost{ color:var(--text); }
+  .btn.ghost:hover{ border-color:var(--green); color:var(--green); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:70px 0; border-top:1px solid var(--border); }
+  .sec-head{ margin-bottom:36px; }
+  .sec-num{ font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:8px; }
+  .sec-title{ font-size:28px; font-weight:800; letter-spacing:-0.01em; }
+  .sec-title span{ color:var(--text-faint); font-weight:500; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
+  .about-text{ color:var(--text-dim); font-size:16px; max-width:640px; }
+  .about-text strong{ color:var(--text); font-weight:700; }
+  .facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+  .fact{ background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:16px; }
+  .fact-label{ font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em; }
+  .fact-value{ font-size:18px; font-weight:700; margin-top:6px; }
+  @media (max-width:600px){ .facts{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- SEMESTER LOG (signature element) ---------- */
+  .gitlog{ position:relative; padding-left:28px; }
+  .gitlog::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--border), var(--border));
+    background-image:repeating-linear-gradient(to bottom, var(--border) 0 6px, transparent 6px 12px);
+  }
+  .commit{ position:relative; padding-bottom:30px; }
+  .commit:last-child{ padding-bottom:0; }
+  .commit::before{
+    content:''; position:absolute; left:-28px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--text-faint);
+  }
+  .commit.head::before{ border-color:var(--green); background:var(--green); box-shadow:0 0 10px var(--green); }
+  .commit-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; }
+  .commit-hash{ color:var(--accent); }
+  .commit-head-tag{
+    background:var(--green-soft); color:var(--green); padding:2px 8px; border-radius:20px;
+    font-size:10px; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .commit-sem{ color:var(--text-faint); }
+  .commit-msg{ margin-top:8px; font-weight:700; font-size:16px; }
+  .commit-desc{ margin-top:6px; color:var(--text-dim); font-size:14px; max-width:560px; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; gap:22px; }
+  .skill-group-label{ font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-bottom:10px; text-transform:uppercase; letter-spacing:.06em; }
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:var(--mono); font-size:13px; padding:7px 14px; border-radius:6px;
+    background:var(--bg-card); border:1px solid var(--border); color:var(--text-dim);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:700px){ .projects{ grid-template-columns:1fr 1fr; } }
+  .project{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:10px;
+    padding:22px; transition:border-color .15s ease, transform .15s ease;
+  }
+  .project:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .project-tag{ font-family:var(--mono); font-size:11px; color:var(--green); margin-bottom:10px; }
+  .project h3{ font-size:17px; margin-bottom:8px; }
+  .project p{ font-size:14px; color:var(--text-dim); margin-bottom:14px; }
+  .project-links{ display:flex; gap:14px; font-family:var(--mono); font-size:12px; }
+  .project-links a{ color:var(--text-dim); border-bottom:1px dashed var(--text-faint); }
+  .project-links a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ---------- RESEARCH ---------- */
+  .research-item{ padding:16px 0; border-bottom:1px solid var(--border); }
+  .research-item:last-child{ border-bottom:none; }
+  .research-item h3{ font-size:16px; margin-bottom:6px; }
+  .research-item p{ color:var(--text-dim); font-size:14px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px;
+    padding:32px; display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:center;
+  }
+  .contact-list{ display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:14px; }
+  .contact-list a:hover{ color:var(--accent); }
+
+  footer{ padding:30px 0 50px; text-align:center; color:var(--text-faint); font-family:var(--mono); font-size:12px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>your.name</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#log">log</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#research">research</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none; padding-top:70px;">
+    <div class="eyebrow"><span class="line"></span>CSE UNDERGRADUATE · GREEN UNIVERSITY OF BANGLADESH</div>
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">~/portfolio — zsh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> whoami</div>
+        <div class="term-out big">Your Name</div>
+        <div class="term-sub" style="margin-bottom:18px;">Computer Science &amp; Engineering student</div>
+
+        <div class="term-line"><span class="prompt">$</span> cat status.txt</div>
+        <div class="term-sub">3rd semester complete · currently in 4th semester · Green University</div>
+
+        <div class="term-line" style="margin-top:14px;"><span class="prompt">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn primary">View Projects</a>
+      <a href="#" class="btn ghost">Download CV (add link)</a>
+      <a href="#contact" class="btn ghost">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div class="sec-title">About <span>// who I am</span></div>
+    </div>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm a <strong>Computer Science &amp; Engineering</strong> student at <strong>Green University of Bangladesh</strong>,
+        currently in my 2nd year. I'm building a foundation in programming, data structures, and problem-solving —
+        and slowly figuring out which corner of CS I want to go deep on. This site is where I'll keep my projects,
+        coursework highlights, and research interests as they grow each semester.
+      </p>
+      <div class="facts">
+        <div class="fact"><div class="fact-label">University</div><div class="fact-value">Green University</div></div>
+        <div class="fact"><div class="fact-label">Program</div><div class="fact-value">B.Sc in CSE</div></div>
+        <div class="fact"><div class="fact-label">Standing</div><div class="fact-value">3 semesters done</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMESTER LOG — signature element -->
+  <section id="log">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div class="sec-title">Semester Log <span>// git-log --oneline</span></div>
+    </div>
+    <div class="gitlog">
+
+      <div class="commit head">
+        <div class="commit-top">
+          <span class="commit-hash">#sem04</span>
+          <span class="commit-head-tag">HEAD → current</span>
+          <span class="commit-sem">In progress</span>
+        </div>
+        <div class="commit-msg">Starting 4th semester</div>
+        <div class="commit-desc">Add courses and focus areas for this semester here — e.g. OOP, Discrete Math, Digital Logic Design.</div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-top"><span class="commit-hash">#sem03</span><span class="commit-sem">Completed</span></div>
+        <div class="commit-msg">Finished 3rd semester</div>
+        <div class="commit-desc">List key courses, a project, or a result you're proud of from this semester.</div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-top"><span class="commit-hash">#sem02</span><span class="commit-sem">Completed</span></div>
+        <div class="commit-msg">Finished 2nd semester</div>
+        <div class="commit-desc">e.g. Learned C/C++ fundamentals, started Data Structures.</div>
+      </div>
+
+      <div class="commit">
+        <div class="commit-top"><span class="commit-hash">#sem01</span><span class="commit-sem">Completed</span></div>
+        <div class="commit-msg">Started the CSE journey</div>
+        <div class="commit-desc">e.g. First programming course, intro to university life.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Skills <span>// stack</span></div>
+    </div>
+    <div class="skill-groups">
+      <div>
+        <div class="skill-group-label">Languages</div>
+        <div class="chips">
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Java</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Tools &amp; Tech</div>
+        <div class="chips">
+          <span class="chip">Git / GitHub</span><span class="chip">VS Code</span><span class="chip">Linux</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Currently Learning</div>
+        <div class="chips">
+          <span class="chip">Data Structures</span><span class="chip">OOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Projects <span>// what I've built</span></div>
+    </div>
+    <div class="projects">
+      <div class="project">
+        <div class="project-tag">PROJECT_01</div>
+        <h3>Project Title</h3>
+        <p>One or two lines about what this project does and what you used to build it.</p>
+        <div class="project-links"><a href="#">GitHub</a><a href="#">Live Demo</a></div>
+      </div>
+      <div class="project">
+        <div class="project-tag">PROJECT_02</div>
+        <h3>Project Title</h3>
+        <p>One or two lines about what this project does and what you used to build it.</p>
+        <div class="project-links"><a href="#">GitHub</a><a href="#">Live Demo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH / UPLOADS -->
+  <section id="research">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div class="sec-title">Research &amp; Notes <span>// uploads</span></div>
+    </div>
+    <div class="research-item">
+      <h3>Paper or note title</h3>
+      <p>Short description. Link it to a PDF you upload to Google Drive / GitHub, then paste the link here.</p>
+    </div>
+    <div class="research-item">
+      <h3>Paper or note title</h3>
+      <p>Short description. Link it to a PDF you upload to Google Drive / GitHub, then paste the link here.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div class="sec-title">Contact <span>// reach out</span></div>
+    </div>
+    <div class="contact-box">
+      <div class="contact-list">
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+        <a href="#">github.com/yourusername</a>
+        <a href="#">linkedin.com/in/yourusername</a>
+      </div>
+      <a href="#" class="btn primary">Download CV</a>
+    </div>
+
+    <!--
+      OPTIONAL SIGN-UP BOX (email/phone) — currently a placeholder form.
+      To make this actually save signups, connect it to Firebase Authentication:
+      https://firebase.google.com/docs/auth/web/start
+      Once you have a Firebase project, replace the <script> below with your config
+      and firebase.auth().createUserWithEmailAndPassword(email, password) call.
+    -->
+    <div class="contact-box" style="margin-top:20px;">
+      <div style="width:100%;">
+        <div class="fact-label" style="margin-bottom:10px;">Get updates when I add new projects</div>
+        <form id="signupForm" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="signupEmail" type="email" placeholder="your@email.com" required
+            style="flex:1; min-width:200px; background:var(--bg-card); border:1px solid var(--border); color:var(--text); padding:11px 14px; border-radius:6px; font-family:var(--sans);">
+          <button type="submit" class="btn primary" style="border:1px solid var(--accent);">Notify Me</button>
+        </form>
+        <div id="signupMsg" style="font-family:var(--mono); font-size:12px; color:var(--text-faint); margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="year"></span> Your Name · Built with HTML/CSS/JS</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Placeholder signup handler — replace with Firebase Auth once connected.
+  // See: https://firebase.google.com/docs/auth/web/start
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('signupEmail').value;
+    document.getElementById('signupMsg').textContent =
+      'Not connected to a database yet — see the Firebase setup guide to make this live. (' + email + ')';
+  });
+</script>
+
+</body>
+</html>
